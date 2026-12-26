@@ -235,7 +235,7 @@ func scanVehicleBeacon(ctx context.Context, localName string) (*ScanResult, erro
 		}
 	}
 
-	if err = device.Scan(ctx2, false, fn); !errors.Is(err, context.Canceled) {
+	if err = device.Scan(ctx2, true, fn); !errors.Is(err, context.Canceled) {
 		// If ctx rather than ctx2 was canceled, we'll pick that error up below. This is a bit
 		// hacky, but unfortunately device.Scan() _always_ returns an error on MacOS because it does
 		// not terminate until the provided context is canceled.
